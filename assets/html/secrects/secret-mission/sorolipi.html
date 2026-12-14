@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ভিডিও ব্যাকগ্রাউন্ড ওয়েবপেজ</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100vh;
+      font-family: 'SolaimanLipi';
+      color: #fff;
+      background: #101820;
+    }
+
+    /* পুরো স্ক্রিনজুড়ে ব্যাকগ্রাউন্ড ভিডিও */
+    .background-video {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    /* ভিডিওর ওপর হালকা কালো আবরণ, যাতে লেখা স্পষ্ট থাকে */
+    .video-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(0, 0, 0, .62),
+        rgba(0, 0, 0, .28)
+      );
+      z-index: -1;
+    }
+
+    .page-content {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px 60px;
+      text-align: center;
+    }
+
+    .top-content {
+      width: min(900px, 100%);
+      margin-top: 0;
+      padding: 34px 28px;
+      border-radius: 20px;
+      background: rgba(12, 20, 28, .42);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid yellow;
+      box-shadow: 0 12px 40px rgba(0,0,0,.22);
+    }
+
+    .top-content h1 {
+      color: green;
+      margin: 0 0 14px;
+      font-size: clamp(30px, 5vw, 54px);
+      line-height: 1.25;
+    }
+
+    .top-content p {
+      color: yellow;
+      margin: 0 auto;
+      max-width: 680px;
+      font-size: clamp(16px, 2.2vw, 20px);
+      line-height: 1.8;
+    }
+
+    /* আগের দুটি প্যানেলের জন্য Rainbow Border বাটন ডিজাইন */
+    .top-content .btn {
+      width: 100%;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 30px;
+      padding: 5px;
+      position: relative;
+      isolation: isolate;
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      background: linear-gradient(0deg, #000, #272727);
+      font-family: 'SolaimanLipi';
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform .2s ease;
+    }
+
+    .top-content .btn::before,
+    .top-content .btn::after {
+      content: '';
+      position: absolute;
+      left: -2px;
+      top: -2px;
+      width: calc(100% + 4px);
+      height: calc(100% + 4px);
+      border-radius: 10px;
+      background: linear-gradient(
+        45deg,
+        #fb0094, #0000ff, #00ff00, #ffff00, #ff0000,
+        #fb0094, #0000ff, #00ff00, #ffff00, #ff0000
+      );
+      background-size: 400%;
+      z-index: -1;
+      animation: steam 20s linear infinite;
+      pointer-events: none;
+    }
+
+    .top-content .btn::after {
+      filter: blur(30px);
+    }
+
+    .top-content .btn:hover {
+      transform: scale(1.04);
+    }
+
+    .top-content .btn:active {
+      transform: scale(.98);
+    }
+
+    .top-content .btn .display {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 42px;
+      padding: 7px 14px;
+      border-radius: 7px;
+      background: linear-gradient(0deg, #000, #272727);
+      text-align: center;
+    }
+
+    .top-content .btn .button-text {
+      color: #fff;
+      line-height: 1.5;
+      letter-spacing: .5px;
+      -webkit-text-fill-color: #fff;
+    }
+
+    @keyframes steam {
+      0% { background-position: 0 0; }
+      50% { background-position: 400% 0; }
+      100% { background-position: 0 0; }
+    }
+
+    @media (max-width: 600px) {
+      .page-content { padding: 18px 14px 40px; }
+      .top-content { margin-top: 0; padding: 26px 18px; }
+    }
+
+    /* ভিডিও লোড না হলেও ব্যাকগ্রাউন্ডের রং দেখা যাবে */
+  </style>
+</head>
+<body>
+
+  <video class="background-video" autoplay muted loop playsinline poster="">
+    <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+  </video>
+  <div class="video-overlay"></div>
+
+  <main class="page-content">
+    <section class="top-content">
+      <h1> স্বরলিপি প্যানেল </h1>
+      <p> আপনার প্যানেল নির্বাচন করুন </p>
+      <button class="btn admin" onclick="location.href='#'">
+        <span class="display"><span class="button-text">এডমিন প্যানেল</span></span>
+      </button>
+      <button class="btn user" onclick="location.href='#'">
+        <span class="display"><span class="button-text">ইউজার প্যানেল</span></span>
+      </button>
+    </section>
+  </main>
+
+</body>
+</html>
