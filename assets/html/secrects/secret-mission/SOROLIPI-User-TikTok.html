@@ -771,11 +771,96 @@ function renderPhoneCallTable(c,q){
 }
 
 function renderContactUser(c,q){
- const wrap=$("tableSections");wrap.innerHTML="";wrap.classList.remove("link-mode");wrap.classList.add("contact-view");
- const rows=(c.rows||[]).filter(r=>!q||CONTACT_FIELDS.some(h=>String(r[h]||"").toLowerCase().includes(q)));
- if(!rows.length){wrap.innerHTML='<div class="month-empty">কোনো টিকটক কার্ড তথ্য পাওয়া যায়নি</div>';return;}
- const icon=(key,href,title)=>{const raw=String(href||"").trim();const url=raw.toLowerCase().startsWith("tel:")?raw:safeUrl(raw);if(!url)return '';const src=CONTACT_ICONS[key];return `<a class="contact-social" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="${title}"><img src="${src}" alt="${title}" onerror="this.style.display='none'"></a>`};
- wrap.innerHTML='<div class="contact-grid">'+rows.map((r,i)=>{const photo=safeUrl(r['প্রোফাইল PNG URL']);const address=String(r['ঠিকানা']||'').trim();return `<article class="contact-card"><span class="contact-number">${bn(i+1)}</span><div class="contact-avatar">${photo?`<img src="${esc(photo)}" alt="${esc(r['নাম']||'প্রোফাইল')}" onerror="this.parentElement.textContent='👤'">`:'👤'}</div><h3>${esc(r['নাম']||'নাম নেই')}</h3><div class="contact-address">${esc(address||'ঠিকানা দেওয়া হয়নি')}</div><div class="contact-socials">${icon('phone','tel:'+cleanPhoneNumber(r['ফোন নম্বর ১']),'ফোন ১')}${icon('phone','tel:'+cleanPhoneNumber(r['ফোন নম্বর ২']),'ফোন ২')}${icon('facebook',r['Facebook লিংক'],'Facebook')}${icon('whatsapp',r['WhatsApp লিংক']|| (r['ফোন নম্বর ১']?'https://wa.me/'+cleanPhoneNumber(r['ফোন নম্বর ১']):''),'WhatsApp')}${icon('imo',r['IMO লিংক'],'IMO')}${icon('tiktok',r['TikTok লিংক'],'TikTok')}</div></article>`}).join('')+'</div>';
+ const wrap=$("tableSections");
+ wrap.innerHTML="";
+ wrap.classList.remove("link-mode");
+ wrap.classList.add("contact-view");
+
+ const rows=(c.rows||[]).filter(r=>
+  !q||CONTACT_FIELDS.some(h=>
+   String(r[h]||"").toLowerCase().includes(q)
+  )
+ );
+
+ if(!rows.length){
+  wrap.innerHTML='<div class="month-empty">কোনো টিকটক কার্ড তথ্য পাওয়া যায়নি</div>';
+  return;
+ }
+
+ const icon=(key,href,title)=>{
+  const raw=String(href||"").trim();
+  const url=raw.toLowerCase().startsWith("tel:")
+   ?raw
+   :safeUrl(raw);
+
+  const src=CONTACT_ICONS[key];
+
+  const fallback={
+   phone:"☎",
+   facebook:"f",
+   whatsapp:"◉",
+   imo:"i",
+   tiktok:"♪"
+  }[key]||"●";
+
+  const content=`<img src="${esc(src)}" alt="${esc(title)}" onerror="this.outerHTML='${fallback}'">`;
+
+  if(!url){
+   return `<span class="contact-social is-disabled" title="${esc(title)}">${content}</span>`;
+  }
+
+  return `<a class="contact-social" href="${esc(url)}"
+   ${url.startsWith("tel:")?'':'target="_blank" rel="noopener noreferrer"'}
+   title="${esc(title)}">${content}</a>`;
+ };
+
+ wrap.innerHTML='<div class="contact-grid">'+rows.map((r,i)=>{
+
+  const photo=safeUrl(r["প্রোফাইল PNG URL"]);
+  const address=String(r["ঠিকানা"]||"").trim();
+
+  const phone1=cleanPhoneNumber(r["ফোন নম্বর ১"]);
+  const phone2=cleanPhoneNumber(r["ফোন নম্বর ২"]);
+
+  const whatsappLink=
+   r["WhatsApp লিংক"]||
+   (phone1?"https://wa.me/"+phone1.replace(/^\+/,""):"");
+
+  return `
+   <article class="contact-card">
+
+    <span class="contact-number">${bn(i+1)}</span>
+
+    <div class="contact-avatar">
+     ${photo
+      ?`<img src="${esc(photo)}" alt="${esc(r["নাম"]||"প্রোফাইল")}" onerror="this.parentElement.textContent='👤'">`
+      :'👤'}
+    </div>
+
+    <h3>${esc(r["নাম"]||"নাম নেই")}</h3>
+
+    <div class="contact-address">
+     ${esc(address||"ঠিকানা দেওয়া হয়নি")}
+    </div>
+
+    <div class="contact-socials">
+
+     ${icon("phone",phone1?"tel:"+phone1:"","ফোন ১")}
+
+     ${icon("phone",phone2?"tel:"+phone2:"","ফোন ২")}
+
+     ${icon("facebook",r["Facebook লিংক"],"Facebook")}
+
+     ${icon("whatsapp",whatsappLink,"WhatsApp")}
+
+     ${icon("imo",r["IMO লিংক"],"IMO")}
+
+     ${icon("tiktok",r["TikTok লিংক"],"TikTok")}
+
+    </div>
+   </article>
+  `;
+ }).join("")+'</div>';
 }
 function renderTable(){
 let c=data.cards.find(x=>x.id===currentId),q=$("tableSearch").value.toLowerCase();if(!c)return;normalizeCard(c);
