@@ -129,16 +129,20 @@ button,input{font:inherit}.hidden{display:none!important}
 }
 @media(max-width:900px){.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.contact-card{padding:13px 7px 10px;border-radius:15px}.contact-avatar{width:88px;height:88px}.contact-number{font-size:10px;padding:5px 8px;right:5px;top:5px}.contact-card h3{font-size:15px}.contact-address{font-size:11px;padding:7px 5px;line-height:1.5}
+@media(max-width:520px){
+
 .contact-socials{
- gap:7px;
+ display:grid;
+ grid-template-columns:repeat(3,52px);
  justify-content:center;
- flex-wrap:wrap;
+ justify-items:center;
+ gap:7px;
 }
 
 .contact-social{
  width:52px;
  height:52px;
- flex:0 0 52px;
+ flex:none;
 }
 
 .contact-social img{
@@ -147,6 +151,7 @@ button,input{font:inherit}.hidden{display:none!important}
  object-fit:contain;
  display:block;
 }
+
 }
 </style>
 </head>
